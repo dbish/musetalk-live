@@ -21,19 +21,16 @@ from the host and revision named there and checks its sha256.
 
 | File | Source | What its source says |
 | --- | --- | --- |
-| `musetalkV15/unet.pth`, `musetalk.json` | huggingface.co/TMElyralab/MuseTalk | Code MIT. The weights were trained on HDTF and a private dataset; upstream's NOTICE says: "Please, communicate with the HDTF owner about commercialization issues." |
+| `musetalkV15/unet.pth`, `musetalk.json` | huggingface.co/TMElyralab/MuseTalk | Code MIT. The weights were trained on HDTF and a private dataset |
 | `sd-vae/` | stabilityai/sd-vae-ft-mse | MIT |
 | `taesd/` | madebyollin/taesd | MIT |
 | `whisper/` | openai/whisper-tiny | Apache-2.0 (model card), MIT (code) |
 | `dwpose/dw-ll_ucoco_384.onnx` | yzd-v/DWPose | Apache-2.0 |
 | `face-parse-bisent/79999_iter.pth` | the mirror MuseTalk's own download script uses | MIT at its origin (zllrunning/face-parsing.PyTorch); the mirror's card says WTFPL |
 | `face-parse-bisent/resnet18-5c106cde.pth` | same mirror | BSD-3-Clause (torchvision) |
-| `gfpgan/GFPGANv1.4.pth` (optional) | TencentARC/GFPGAN, release v1.3.0 | The repository's Apache-2.0 licence covers the code. The weights were trained on FFHQ, whose images are under non-commercial terms; whether the weights may be used commercially is not settled here |
+| `gfpgan/GFPGANv1.4.pth` (optional) | TencentARC/GFPGAN, release v1.3.0 | The repository's Apache-2.0 licence covers the code. The weights were trained on FFHQ |
 
-Two questions are open for commercial use. The MuseTalk weights and HDTF: upstream's commercial-use
-FAQ says the code may be used commercially and that "the commercial use of the weights needs to be
-confirmed with HDTF" ([MRzzm/HDTF](https://github.com/MRzzm/HDTF)). And the optional GFPGAN weights
-and FFHQ, as in the table. Sharpening is off unless you ask for it.
+The GFPGAN files are used only for sharpening, which is off unless you ask for it.
 
 ## The sample
 

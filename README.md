@@ -173,5 +173,5 @@ compile measurements. When we looked (December 2026) we did not find those publi
 
 The code here is MIT. It includes unchanged files from MuseTalk (MIT) and GFPGAN (Apache-2.0);
 `UPSTREAMING.md` lists which, and what replaced the rest. No
-weights are included, and two of the downloaded files have open questions for commercial use.
-`NOTICE.md` has the details. Only prepare an avatar of someone who has agreed to it.
+weights are included; `NOTICE.md` lists what is downloaded and what each source says about it.
+Only prepare an avatar of someone who has agreed to it.

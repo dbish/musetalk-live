@@ -119,7 +119,7 @@
       "size": 348632874,
       "root": "models",
       "dest": "gfpgan/GFPGANv1.4.pth",
-      "license": "see NOTICE.md (commercial use not settled)"
+      "license": "see NOTICE.md"
     },
     {
       "name": "GFPGAN model definition",

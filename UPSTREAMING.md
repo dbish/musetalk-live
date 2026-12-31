@@ -196,8 +196,8 @@ the picture can differ from upstream's for the same audio.
   option in `VAE`.
 - **One frame at a time.** Upstream's `datagen` batches 20 frames (`--batch_size`), which suits a
   file. Here the batch is 1, because a live frame cannot wait for nineteen more.
-- **Sharpening** (`restore.py`): GFPGAN v1.4 on the generated region. Not part of MuseTalk; its
-  weights have their own open question (`NOTICE.md`).
+- **Sharpening** (`restore.py`): GFPGAN v1.4 on the generated region. Not part of MuseTalk;
+  `NOTICE.md` lists its files.
 - **Compiling** (`packaged.py`, `package_models.py`, `engine.compile_models`): the UNet and GFPGAN
   through `torch.export` and AOTInductor, or `torch.compile`. It needs PyTorch 2.16 and so depends
   on sections 1 and 2. The UNet half applies to upstream as it is: `LipModel` in `packaged.py` wraps

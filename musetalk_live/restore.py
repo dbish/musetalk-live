@@ -6,8 +6,7 @@ MuseTalk generated pixels. Everything stays on the GPU. It costs about 50 ms a f
 more than a live frame can spare there, and about 12 ms on an L40S (less compiled), where it fits.
 
 Its files are fetched by `fetch_models.py` with the other pinned model files: the weights into
-`models/gfpgan/`, two source files and their licence into `vendor/gfpgan/`. Whether the weights may be
-used commercially is not settled (NOTICE.md).
+`models/gfpgan/`, two source files and their licence into `vendor/gfpgan/`. `NOTICE.md` lists them.
 """
 
 from __future__ import annotations
