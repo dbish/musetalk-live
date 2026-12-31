@@ -1,5 +1,5 @@
-# The worker on a current PyTorch (cloud studio), Python 3.12, Linux x86-64. Resolved from
-# requirements-next.in by uv on 2026-12-30 (cloud/modal_next.py) and then pinned as it ran.
+# A current PyTorch, Python 3.12, Linux x86-64. Resolved from requirements.in by uv on
+# 2026-12-30 and then pinned as it ran.
 accelerate==1.16.0
 annotated-doc==0.0.7
 annotated-types==0.9.0

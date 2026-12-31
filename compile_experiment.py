@@ -3,14 +3,14 @@
     python compile_experiment.py --video face.mp4 --audio speech.wav [--background]
         [--save-artifacts FILE] [--load-artifacts FILE]
 
-Loads the worker as the app does and renders frames, then compiles the lip model and the sharpening
+Loads the engine as a live product does and renders frames, then compiles the lip model and the sharpening
 model the way the worker does (`MuseTalkEngine.compile_models`). With `--background` the compile runs
 on its own thread while frames go on being rendered at 25 a second, as in a live session; the report
 says what those frames cost meanwhile and whether the first frames after the switch are slow. It then
 renders from another thread, turns sharpening off and on, and compares the picture with the
 uncompiled one. `TORCHINDUCTOR_CACHE_DIR` is PyTorch's own cache folder; `--save-artifacts` and
 `--load-artifacts` carry the same cache as one file (`torch.compiler.save_cache_artifacts`).
-Needs a PyTorch with torch.compile for CUDA (2.x on Linux). Nothing here changes what the app does.
+Needs a PyTorch with torch.compile for CUDA (2.x on Linux). Nothing here changes how frames are rendered.
 """
 
 from __future__ import annotations
@@ -164,7 +164,7 @@ def main() -> int:
     report["from_another_thread"] = other
 
     if engine.restorer is not None:
-        # The switch in the panel: off (frames without sharpening), then on again.
+        # Sharpening off (frames without it), then on again.
         engine.set_restore(avatar.frames, False)
         off = spread([frame_ms() for _ in range(60)])
         engine.set_restore(avatar.frames, True)

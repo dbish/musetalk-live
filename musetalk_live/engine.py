@@ -123,7 +123,7 @@ class MuseTalkEngine:
             packaged = Path(named) if named else None
         self.packaged: Path | None = Path(packaged) if packaged else None
         # Face restoration on the generated mouth (musetalk_live/restore.py). It costs more than a
-        # live frame can spare on a mid-range card, so the app turns it on only while it renders a video
+        # live frame can spare on a mid-range card, so it can be turned on for a while
         # (set_restore); `restore=True` keeps it on from the start, for measurements on bigger GPUs.
         self.restore = restore
         self.restorer: torch.nn.Module | None = None
@@ -144,9 +144,9 @@ class MuseTalkEngine:
         self.dtype = torch.float16 if self.device.type == "cuda" else torch.float32
         self.loaded = False
         self.load_seconds = 0.0
-        # Seconds spent in each step of starting up, for the panel's diagnostics and the profilers.
+        # Seconds spent in each step of starting up, for diagnostics and the profilers.
         self.timings: dict[str, float] = {}
-        # Notes from the last preparation that worked the frames out anew (prep_cache.py), for the app to keep.
+        # Notes from the last preparation that worked the frames out anew (prep_cache.py), for the caller to keep.
         self.fresh_cache = b""
         self.audio: StreamingAudioFeatures
 
@@ -189,7 +189,7 @@ class MuseTalkEngine:
         t = self._took("load_vae", t)
         self.scaling = float(self.vae.config.scaling_factor)
         # The full VAE decoder costs about as much as the UNet. TAESD decodes the same latents an order
-        # of magnitude faster and looks the same at facecam size; the VAE encoder is still used when an
+        # of magnitude faster and looks the same at webcam size; the VAE encoder is still used when an
         # avatar is prepared.
         self.tiny = None
         if self.decoder == "taesd":
@@ -386,7 +386,7 @@ class MuseTalkEngine:
         if len(frames) < MIN_USABLE_FRAMES:
             raise PreparationError(
                 "avatar_not_approved",
-                "No clear, front-facing face was found in the avatar's idle frames. Enroll again in better light.",
+                "No clear, front-facing face was found in the avatar's idle frames. Record the frames again in better light.",
             )
         count = len(frames)
         order = list(range(count)) + list(range(count - 2, 0, -1)) if count > 2 else list(range(count))

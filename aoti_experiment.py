@@ -8,7 +8,7 @@ minutes and made live frames stutter (compile_experiment.py). AOTInductor compil
 package file once; another process loads the package and runs it, with no tracing and no compiler.
 `--build` makes `lip.pt2` (the UNet) and `sharpen.pt2` (GFPGAN under autocast) and says how long it
 took. `--use`, in a fresh process, says how long loading takes, what a live frame costs with the
-packaged models, and how far the picture is from the uncompiled one. Nothing here changes the app.
+packaged models, and how far the picture is from the uncompiled one. Nothing here changes how frames are rendered.
 """
 
 from __future__ import annotations

@@ -1,7 +1,6 @@
 """Download the pinned model files listed in models.manifest.json and verify them.
 
-This is the only place model files are downloaded, it only runs
-when the user asks for the research setup, and it only talks to the hosts named in the manifest.
+This is the only place model files are downloaded, and it only talks to the hosts named in the manifest.
 Each file comes from a fixed revision; its sha256 is checked against the host's own record for that
 revision and written to models/SHA256SUMS so later runs can detect any change.
 
@@ -79,7 +78,7 @@ def main() -> int:
         "--from",
         dest="source",
         default=None,
-        help="a worker folder that already holds the files (its models\\ and vendor\\); "
+        help="a copy of this repository that already holds the files (its models/ and vendor/); "
         "they are copied and verified instead of downloaded",
     )
     source = parser.parse_args().source

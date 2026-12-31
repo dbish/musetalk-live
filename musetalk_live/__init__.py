@@ -23,7 +23,7 @@ def configure_runtime() -> None:
     os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
     os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
     os.environ.setdefault("DO_NOT_TRACK", "1")
-    # The upstream files; and, when this is the worker folder of an app, the app beside it.
+    # The upstream files; and, when this is the worker folder of a larger program, that program beside it.
     for path in (VENDOR, APP_ROOT) if WORKER_ROOT.name == "worker" else (VENDOR,):
         if str(path) not in sys.path:
             sys.path.insert(0, str(path))

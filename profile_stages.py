@@ -1,6 +1,6 @@
 """Where the time goes on this machine: starting up, and each stage of one frame.
 
-    worker\\.venv\\Scripts\\python.exe worker\\profile_stages.py --video clip.mp4 --audio speech.wav --restore
+    python profile_stages.py --video clip.mp4 --audio speech.wav --restore
 
 The live benchmark (benchmark.py) reports frames per second and voice-to-frame delay; this says where
 a frame's time is spent, and how long each step of start-up takes. GPU stages are timed with the GPU
@@ -8,7 +8,7 @@ queue drained before and after, so they are not charged to the next stage; "rend
 same frame made the way the render loop makes it, with no waiting in between.
 
 `--try` runs experiments after the measurements and reports each one's time and how far its output is
-from the normal one. Nothing here changes what the app does.
+from the normal one. Nothing here changes how frames are rendered.
 """
 
 from __future__ import annotations
@@ -141,7 +141,7 @@ def one_frame(engine: MuseTalkEngine, prepared, clock: Clock) -> np.ndarray:  # 
 
 
 def after_the_worker(pixels: np.ndarray, quality: int) -> dict[str, float]:
-    """What the app does with a finished frame, timed on this machine's CPU."""
+    """What the caller does with a finished frame, timed on this machine's CPU."""
     from PIL import Image
 
     def as_the_app(
@@ -156,7 +156,7 @@ def after_the_worker(pixels: np.ndarray, quality: int) -> dict[str, float]:
     data = pixels.tobytes()
     for _ in range(40):
         t0 = time.perf_counter()
-        # The worker writes the frame to a pipe and the app reads it: one copy each way.
+        # The worker writes the frame to a pipe and the caller reads it: one copy each way.
         chunks: list[bytes] = []
 
         def read_all(into: list[bytes] = chunks) -> None:
@@ -355,7 +355,7 @@ def main() -> int:
     parser.add_argument("--reference-height", type=int, default=720)
     parser.add_argument("--frames", type=int, default=80)
     parser.add_argument(
-        "--restore", action="store_true", help="with face restoration, as the cloud studio runs"
+        "--restore", action="store_true", help="with face restoration (sharpening) on"
     )
     parser.add_argument(
         "--base-fps", type=float, default=25.0, help="frames a second in the avatar's loop"

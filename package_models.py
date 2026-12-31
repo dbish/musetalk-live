@@ -1,4 +1,4 @@
-"""Compile the lip model and the sharpening model ahead of time, for sessions to load.
+"""Compile the lip model and the sharpening model ahead of time, for later processes to load.
 
     python package_models.py --out <folder> [--again] [--plain]
 

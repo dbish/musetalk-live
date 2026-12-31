@@ -1,4 +1,4 @@
-# The worker on a current PyTorch (cloud studio). Resolved to requirements-next.lock in the cloud image.
+# What the library needs on a current PyTorch. Resolved to requirements.lock.
 torch
 torchvision
 diffusers

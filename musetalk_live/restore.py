@@ -50,7 +50,7 @@ def load_gfpgan(device: torch.device) -> torch.nn.Module:
     """GFPGAN v1.4 in float32: its output collapses in float16."""
     weights = WEIGHTS
     if not weights.is_file() or any(not (SOURCES / f"{name}.py").is_file() for name in SOURCE_SHA256):
-        raise FileNotFoundError("the face restoration files are not installed (fetch_models.py --restore)")
+        raise FileNotFoundError("the face restoration files are not installed (run fetch_models.py)")
     if hashlib.sha256(weights.read_bytes()).hexdigest() != WEIGHTS_SHA256:
         raise OSError("GFPGANv1.4.pth does not match its expected hash")
     for name, expected in SOURCE_SHA256.items():

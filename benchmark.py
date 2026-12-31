@@ -1,11 +1,11 @@
-"""Controlled MuseTalk benchmark for this machine (spec Milestone 0).
+"""Controlled MuseTalk benchmark for this machine.
 
-Prepares an avatar from a short reference clip the way enrollment does (about 3 s at 25 fps), then
+Prepares an avatar from a short reference clip (about 3 s at 25 fps), then
 plays a speech recording into the renderer in real time as 20 ms microphone-style chunks and measures
-what the product would see: unique frames per second, render time, microphone-to-frame latency
+what a live product would see: unique frames per second, render time, microphone-to-frame latency
 (including the model's lookahead) and GPU memory.
 
-    worker\\.venv\\Scripts\\python.exe worker\\benchmark.py --video clip.mp4 --audio speech.wav
+    python benchmark.py --video clip.mp4 --audio speech.wav
 
 Only run it on footage whose subject has approved that use. Output frames are written locally for
 visual review and are never committed.
@@ -186,7 +186,7 @@ def main() -> int:
     started = time.monotonic()
     next_poll = started
     while time.monotonic() - started < args.seconds:
-        frame = renderer.latest_frame()  # polled at 30 Hz, like the app's output pump
+        frame = renderer.latest_frame()  # polled at 30 Hz, like a product's output loop
         now = time.monotonic()
         if frame is not None:
             ages.append((time.monotonic_ns() - frame.monotonic_ns) / 1e6)
@@ -256,7 +256,7 @@ def main() -> int:
             "gpu_util_pct_mean": round(sum(util) / len(util)) if util else None,
         },
         "notes": [
-            "mic_to_rendered_frame includes the model's audio lookahead and render time; it excludes JPEG encoding, delivery to OBS and display.",
+            "mic_to_rendered_frame includes the model's audio lookahead and render time; it excludes JPEG encoding, delivery and display.",
             "No game was running. Unique fps under game load must be measured separately.",
         ],
     }

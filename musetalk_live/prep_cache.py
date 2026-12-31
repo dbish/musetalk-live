@@ -1,9 +1,9 @@
-"""What preparing an avatar works out per frame, in a form the app can keep and hand back.
+"""What preparing an avatar works out per frame, in a form the caller can keep and hand back.
 
 Finding the face's landmarks, making the mouth mask and encoding the latents is most of the time it
-takes to prepare an avatar, and the answer is the same every time for the same frames. The
-worker cannot store anything itself (it has no keys and no folder), so it hands these notes to the
-app, which keeps them encrypted beside the avatar and sends them along the next time.
+takes to prepare an avatar, and the answer is the same every time for the same frames. This
+library stores nothing itself, so it hands these notes to the caller, which keeps them and
+sends them along the next time.
 
 The notes are checked before use: they must be for exactly these frames (a hash of the JPEGs) and
 this version of the preparation. Anything else is ignored and the frames are worked out again. The

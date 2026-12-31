@@ -1,4 +1,4 @@
-"""The idle-pack format: the approved idle frames as length-prefixed JPEGs.
+"""The idle-pack format: the idle frames as length-prefixed JPEGs.
 
 Kept free of other imports so a model worker running a different Python can read it.
 """

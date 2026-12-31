@@ -1,4 +1,4 @@
-"""The Renderer the worker host serves: MuseTalk frames while there is speech, idle frames otherwise."""
+"""The live renderer: MuseTalk frames while there is speech, idle frames otherwise."""
 
 from __future__ import annotations
 
@@ -139,7 +139,7 @@ class MuseTalkRenderer:
         self._thread.start()
 
     def tune(self, options: dict[str, float]) -> None:
-        """Live adjustments from the control panel. Unknown keys are ignored."""
+        """Live adjustments from the caller. Unknown keys are ignored."""
         self._lip_strength = min(1.0, max(0.3, float(options.get("lip_strength", self._lip_strength))))
         # Recording a video: audio arrives slower than real time, so the avatar's own motion slows to
         # match, and every frame is generated (no idle swap) so each one carries its audio time.
@@ -148,7 +148,7 @@ class MuseTalkRenderer:
         wanted = bool(options.get("restore", self._restore_wanted)) or self.engine.restore
         if wanted != self._restore_wanted:
             self._restore_wanted = wanted
-            # Loading the model takes a second or two: not on the thread that reads the app's messages.
+            # Loading the model takes a second or two: not on the thread that reads the caller's messages.
             threading.Thread(target=self._apply_restore, args=(wanted,), name="restore", daemon=True).start()
         if self.engine.loaded:
             self.engine.audio.strength = self._lip_strength
@@ -204,7 +204,7 @@ class MuseTalkRenderer:
 
     def health(self) -> RendererHealth:
         renders = sorted(self._render_ms)
-        # The median is of the last couple of seconds, so the panel can tell the streamer promptly when
+        # The median is of the last couple of seconds, so a user can be told promptly when
         # a busy GPU slows rendering down; the 95th percentile keeps the longer view.
         recent_renders = sorted(list(self._render_ms)[-RECENT_RENDERS:])
         times = list(self._unique)

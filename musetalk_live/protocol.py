@@ -1,6 +1,6 @@
-"""The renderer contract (spec 3.4). Implementations: mock, idle, and a process client for model workers.
+"""The renderer contract: what a renderer is given and what it returns.
 
-The supervisor decides what is shown. A renderer only turns audio into frames; it never opens devices
+Whatever drives a renderer decides what is shown. A renderer only turns audio into frames; it never opens devices
 and never decides whether the physical camera is used.
 """
 
@@ -19,7 +19,7 @@ class AudioChunk:
     start_monotonic_ns: int
     sample_rate_hz: int
     samples: np.ndarray  # mono float32
-    # Extension to the spec type: the capture-side VAD decision for this chunk.
+    # The capture-side VAD decision for this chunk.
     voice_active: bool = False
 
     @property
@@ -50,7 +50,7 @@ class RendererHealth:
     gpu_memory_mb: float | None = None
     detail: str = ""
     restarts: int = 0
-    # Face restoration in the model worker, which the app asks for while it renders a video:
+    # Face restoration (sharpening):
     # off | loading | on | unavailable.
     restore: str = "off"
     # Models compiled for speed: off | compiling | on | failed | unavailable.
@@ -64,14 +64,14 @@ class PreparationResult:
     ok: bool
     code: str = ""
     message: str = ""
-    # What the renderer worked out about the avatar's frames, for the app to keep (encrypted, beside
+    # What the renderer worked out about the avatar's frames, for the caller to keep (encrypted, beside
     # the avatar) and hand back next time, so that preparing it again is quick. Empty: nothing new.
     cache: bytes = b""
 
 
 @dataclass
 class AvatarAssets:
-    """An approved avatar handed to a renderer. Loaders decrypt into process memory only."""
+    """An avatar handed to a renderer. Loaders decrypt into process memory only."""
 
     avatar_id: str
     manifest: dict[str, object]
