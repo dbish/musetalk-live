@@ -36,6 +36,10 @@ Each section below says what an upstream change would have to touch.
 | `musetalk/whisper/` | not carried. Upstream's 1.5 path already uses `transformers.WhisperModel`; so does this |
 | `requirements.txt` | replaced by `requirements.in` and two lock files (section 7) |
 
+"Byte for byte" can be checked: for each file under `vendor/MuseTalk/`,
+`git hash-object vendor/MuseTalk/<path>` prints the id that
+`git rev-parse 69963839c0cdb66f63a6530c98a329dc3015138b:<path>` prints in a clone of upstream.
+
 New here, with no counterpart upstream: `legacy_weights.py`, `packaged.py`, `prep_cache.py`,
 `restore.py`, `renderer.py`, `convert_weights.py`, `fetch_models.py`, `package_models.py` and the
 measurement scripts.
