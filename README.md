@@ -14,6 +14,12 @@ weights; `fetch_models.py` downloads the pinned model files from their own hosts
 
 ## What is different from upstream
 
+The model itself is untouched: same weights, same UNet, same single step, same crop rule, and
+upstream's own face parsing and mask code. The changes are around it. `UPSTREAMING.md` goes through
+them against the pinned upstream commit, file by file and function by function: what upstream does,
+what replaces it here, what was checked and what was not, and what a pull request to upstream would
+have to touch. In short:
+
 - **Streaming audio.** `StreamingAudioFeatures` keeps the last few seconds of 16 kHz audio and makes
   the Whisper features for the newest frame on every call, with a fixed look-ahead (200 ms by
   default). Upstream computes features for a whole file first.
@@ -73,6 +79,13 @@ Things we ran into:
 
 - A package fits the PyTorch version, the GPU model and the weights it was built from. Build per
   GPU model, and again after changing any of them.
+- A package also fits a CPU, and PyTorch's default is the CPU that builds it (`-march=native`, and
+  AVX-512 where the builder has it). We built on an Intel machine and, on the same cloud GPU type,
+  3 machines in 48 had an AMD CPU without AVX-512: loading the package there ended the process with
+  an illegal instruction and no Python error. `packaged.build` now compiles for x86-64-v3 with
+  256-bit vectors (`cpp.march`, `cpp.simdlen`), checks the libraries it built for 512-bit registers,
+  and records what the CPU must have; `packaged.load` refuses on a CPU that lacks it, and the engine
+  then uses the ordinary models. Frame time did not change.
 - The packages hold the weights (1.7 GB and 0.35 GB here). Do not publish them unless you may
   publish the weights.
 - PyTorch's builder wants `CUDA_HOME`. With PyTorch from pip the headers are under
@@ -131,17 +144,18 @@ pip install pytest && pytest
 
 ```python
 from musetalk_live import configure_runtime
+
 configure_runtime()
 
 from musetalk_live.engine import MuseTalkEngine
 
 engine = MuseTalkEngine(width=640, height=360, decoder="taesd")
 engine.load()
-avatar = engine.prepare_avatar("me", jpegs, fps=25.0)   # a few seconds of a face, as JPEG bytes
-notes = engine.fresh_cache                              # keep this; pass it as cache= next time
+avatar = engine.prepare_avatar("me", jpegs, fps=25.0)  # a few seconds of a face, as JPEG bytes
+notes = engine.fresh_cache  # keep this; pass it as cache= next time
 
-engine.audio.push(samples_16k_float32, time.monotonic_ns())   # as audio arrives
-frame_rgb, depicted_ns = engine.render(avatar, index)         # 25 times a second
+engine.audio.push(samples_16k_float32, time.monotonic_ns())  # as audio arrives
+frame_rgb, depicted_ns = engine.render(avatar, index)  # 25 times a second
 ```
 
 `MuseTalkRenderer` (`renderer.py`) wraps this in the loop a live product needs: its own render
@@ -157,6 +171,7 @@ compile measurements. When we looked (December 2026) we did not find those publi
 
 ## Licences, weights and people
 
-The code here is MIT. It includes unchanged files from MuseTalk (MIT) and GFPGAN (Apache-2.0). No
+The code here is MIT. It includes unchanged files from MuseTalk (MIT) and GFPGAN (Apache-2.0);
+`UPSTREAMING.md` lists which, and what replaced the rest. No
 weights are included, and two of the downloaded files have open questions for commercial use.
 `NOTICE.md` has the details. Only prepare an avatar of someone who has agreed to it.

@@ -1,4 +1,5 @@
-models/
+# the downloaded weights (only the folder at the top: vendor/MuseTalk/musetalk/models/ is source)
+/models/
 __pycache__/
 *.pyc
 .venv/

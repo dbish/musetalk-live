@@ -14,6 +14,11 @@ each (the caller names it) and build again when any of them changes.
 
 Loading holds the Python interpreter for as long as it takes, so load before rendering starts, never
 beside it.
+
+A package also fits a CPU. PyTorch's default is to compile for the machine that builds
+(`-march=native`), and such a package ends the process with an illegal instruction on a machine with
+an older or different CPU. `build` compiles for x86-64-v3 instead and writes what that needs into
+`ready.json`; `load` refuses, before any of the package's code runs, on a CPU that lacks it.
 """
 
 from __future__ import annotations
@@ -101,14 +106,66 @@ def _examples(name: str, device: torch.device, seed: int | None = None) -> tuple
     return (tensor(FACE, torch.float32).clamp(-1, 1),)
 
 
+# The CPU a package is compiled for. Left alone, PyTorch compiles the C++ part of a package with
+# `-march=native` and the widest vector instructions of the machine that builds it (AVX-512 on a
+# current Xeon); loaded on a GPU machine whose CPU lacks them, the process dies with an illegal
+# instruction and no Python error. x86-64-v3 (AVX2, FMA, BMI2) is in every server CPU since 2015.
+CPU_TARGET = "x86-64-v3"
+CPU_NEEDS = ("avx", "avx2", "bmi1", "bmi2", "f16c", "fma", "abm", "movbe")  # as /proc/cpuinfo names them
+
+
+def _cpu_flags() -> set[str] | None:
+    """This machine's CPU features, or None where they cannot be read (not Linux)."""
+    try:
+        for line in Path("/proc/cpuinfo").read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.startswith("flags"):
+                return set(line.split(":", 1)[1].split())
+    except OSError:
+        pass
+    return None
+
+
 def is_ready(folder: Path | None) -> bool:
     return folder is not None and (folder / READY).is_file()
+
+
+def why_not_here(folder: Path) -> str:
+    """Why the packages in `folder` must not be loaded on this machine; empty when they may be."""
+    try:
+        report = json.loads((folder / READY).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "the folder is not complete"
+    needs = report.get("cpu_needs")
+    if not isinstance(needs, list):
+        return "built for the CPU of the machine that built it; build it again"
+    have = _cpu_flags()
+    missing = sorted(set(needs) - have) if have is not None else []
+    return f"this CPU lacks {', '.join(missing)}" if missing else ""
+
+
+def wide_instructions(folder: Path) -> dict[str, int] | None:
+    """How often each compiled library in `folder` uses a 512-bit register; None without objdump.
+
+    Zero for a package built for CPU_TARGET. A check on the build, not needed to use a package.
+    """
+    import subprocess
+
+    if shutil.which("objdump") is None:
+        return None
+    counts: dict[str, int] = {}
+    for library in sorted(folder.rglob("*.so")):
+        listing = subprocess.run(["objdump", "-d", str(library)], capture_output=True, text=True).stdout
+        counts[str(library.relative_to(folder))] = listing.count("%zmm")
+    return counts
 
 
 def load(folder: Path, name: str, device: torch.device) -> PackagedLip | PackagedSharpen:
     """Load one package and run it until it is quick. Raises if it is missing or does not work."""
     if not is_ready(folder) or name not in NAMES:
         raise FileNotFoundError(f"no packaged {name} model in {folder}")
+    reason = why_not_here(folder)
+    if reason:
+        raise RuntimeError(reason)  # before any of its code runs: a wrong CPU ends the process
     runner = torch._inductor.aoti_load_package(str(folder / name))
     model: PackagedLip | PackagedSharpen = PackagedLip(runner) if name == "lip" else PackagedSharpen(runner)
     expected = (1, 4, 32, 32) if name == "lip" else FACE
@@ -166,7 +223,16 @@ def build(
     _cuda_for_the_builder()
     out.mkdir(parents=True, exist_ok=True)
     (out / READY).unlink(missing_ok=True)  # nothing may load a half-built folder
-    report: dict[str, Any] = {"torch": torch.__version__, "gpu": torch.cuda.get_device_name(device)}
+    report: dict[str, Any] = {
+        "torch": torch.__version__,
+        "gpu": torch.cuda.get_device_name(device),
+        "cpu_target": CPU_TARGET,
+        "cpu_needs": list(CPU_NEEDS),
+    }
+    # 256-bit vectors and a named CPU level, whatever the machine that builds has (see CPU_TARGET).
+    settings: dict[str, Any] = {"cpp.march": CPU_TARGET, "cpp.simdlen": 256}
+    if autotune:
+        settings["max_autotune"] = True
     for name, (module, _original) in models.items():
         entry: dict[str, Any] = {}
         report[name] = entry
@@ -179,7 +245,7 @@ def build(
             torch._inductor.aoti_compile_and_package(
                 exported,
                 package_path=str(archive),
-                inductor_configs={"max_autotune": True} if autotune else {},
+                inductor_configs=settings,
             )
             entry["compile_seconds"] = round(time.perf_counter() - t, 1)
         entry["mb"] = round(archive.stat().st_size / 1e6, 1)
@@ -188,7 +254,13 @@ def build(
         with zipfile.ZipFile(archive) as packed:
             packed.extractall(out / name)
         archive.unlink()
-    (out / READY).write_text("{}", encoding="utf-8")  # load() asks for it; rewritten below or removed
+    wide = wide_instructions(out)
+    if wide is not None:
+        report["uses_of_512_bit_registers"] = wide
+        if any(wide.values()):
+            raise RuntimeError(f"built with instructions beyond {CPU_TARGET}: {wide}")
+    # load() asks for the file; it is rewritten below, or removed if a package is wrong.
+    (out / READY).write_text(json.dumps(report), encoding="utf-8")
     try:
         for name, (_module, original) in models.items():
             packaged = load(out, name, device)

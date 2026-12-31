@@ -1,9 +1,9 @@
-"""Sharpen the generated mouth with GFPGAN v1.4. The app uses it when it renders a video, not live.
+"""Sharpen the generated mouth with GFPGAN v1.4. Optional, and off unless it is asked for.
 
 MuseTalk generates the face at 256 px, so the mouth and chin are soft. This aligns the finished frame's
 face to the 512 px layout GFPGAN expects, restores it, warps it back and blends it in only where
 MuseTalk generated pixels. Everything stays on the GPU. It costs about 50 ms a frame on an RTX 3060 Ti,
-more than a live frame can spare, which is why only videos get it (docs/decisions.md D-42).
+more than a live frame can spare there, and about 12 ms on an L40S (less compiled), where it fits.
 
 Its files are fetched by `fetch_models.py` with the other pinned model files: the weights into
 `models/gfpgan/`, two source files and their licence into `vendor/gfpgan/`. Whether the weights may be

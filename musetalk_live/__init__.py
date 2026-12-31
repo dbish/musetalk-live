@@ -1,8 +1,8 @@
 """MuseTalk 1.5 for live audio.
 
-Runs in its own Python 3.10 / PyTorch 2.0.1 / CUDA 11.8 environment, started by the app as a worker
-process. It never opens a camera or a microphone and never touches the network: it receives the
-approved avatar and timestamped microphone audio over the worker pipe and returns frames.
+Runs in a Python environment of its own (PyTorch 2.16 on Python 3.12, or PyTorch 2.0.1 on Python
+3.10). It never opens a camera or a microphone and never touches the network: it is given an
+avatar's frames and timestamped 16 kHz audio, and returns frames.
 """
 
 from __future__ import annotations
