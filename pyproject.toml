@@ -1,0 +1,36 @@
+[project]
+name = "musetalk-live"
+version = "0.1.0"
+description = "MuseTalk 1.5 lip sync driven by live audio, on a current PyTorch, with torch.compile"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "torchvision",
+    "diffusers>=0.30",
+    "transformers>=4.39",
+    "accelerate",
+    "safetensors",
+    "einops",
+    "numpy",
+    "onnxruntime",
+    "opencv-python-headless",
+    "pillow",
+    "soundfile",
+    "psutil",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["musetalk_live"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["vendor"]

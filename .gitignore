@@ -1,0 +1,11 @@
+models/
+__pycache__/
+*.pyc
+.venv/
+out/
+*.partial
+# compiled packages hold the weights
+packaged/
+*.pt2
+.ruff_cache/
+.pytest_cache/

@@ -1,0 +1,14 @@
+# The worker on a current PyTorch (cloud studio). Resolved to requirements-next.lock in the cloud image.
+torch
+torchvision
+diffusers
+transformers
+accelerate
+safetensors
+einops
+numpy
+onnxruntime
+opencv-python-headless
+pillow
+soundfile
+psutil

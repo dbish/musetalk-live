@@ -1,0 +1,152 @@
+{
+  "comment": "Pinned model files for the MuseTalk research renderer. Every entry is fetched from a fixed revision and checked against sha256. Nothing here is bundled or redistributed by this repository; see NOTICE.md.",
+  "files": [
+    {
+      "name": "MuseTalk 1.5 UNet",
+      "source": "huggingface",
+      "repo": "TMElyralab/MuseTalk",
+      "revision": "b32b9e5e6dcb70f4c9206ca35d094a6e9eec5975",
+      "path": "musetalkV15/unet.pth",
+      "dest": "musetalkV15/unet.pth",
+      "license": "weights: see NOTICE.md (HDTF question open); code MIT"
+    },
+    {
+      "name": "MuseTalk 1.5 UNet config",
+      "source": "huggingface",
+      "repo": "TMElyralab/MuseTalk",
+      "revision": "b32b9e5e6dcb70f4c9206ca35d094a6e9eec5975",
+      "path": "musetalkV15/musetalk.json",
+      "dest": "musetalkV15/musetalk.json",
+      "license": "MIT"
+    },
+    {
+      "name": "sd-vae-ft-mse config",
+      "source": "huggingface",
+      "repo": "stabilityai/sd-vae-ft-mse",
+      "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+      "path": "config.json",
+      "dest": "sd-vae/config.json",
+      "license": "MIT"
+    },
+    {
+      "name": "sd-vae-ft-mse weights (safetensors)",
+      "source": "huggingface",
+      "repo": "stabilityai/sd-vae-ft-mse",
+      "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+      "path": "diffusion_pytorch_model.safetensors",
+      "dest": "sd-vae/diffusion_pytorch_model.safetensors",
+      "license": "MIT"
+    },
+    {
+      "name": "whisper-tiny config",
+      "source": "huggingface",
+      "repo": "openai/whisper-tiny",
+      "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "path": "config.json",
+      "dest": "whisper/config.json",
+      "license": "Apache-2.0 (model card); MIT (upstream code)"
+    },
+    {
+      "name": "whisper-tiny preprocessor config",
+      "source": "huggingface",
+      "repo": "openai/whisper-tiny",
+      "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "path": "preprocessor_config.json",
+      "dest": "whisper/preprocessor_config.json",
+      "license": "Apache-2.0 (model card); MIT (upstream code)"
+    },
+    {
+      "name": "whisper-tiny weights (safetensors)",
+      "source": "huggingface",
+      "repo": "openai/whisper-tiny",
+      "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "path": "model.safetensors",
+      "dest": "whisper/model.safetensors",
+      "license": "Apache-2.0 (model card); MIT (upstream code)"
+    },
+    {
+      "name": "DWPose whole-body landmarks (ONNX)",
+      "source": "huggingface",
+      "repo": "yzd-v/DWPose",
+      "revision": "1a7144101628d69ee7a3768d1ee3a094070dc388",
+      "path": "dw-ll_ucoco_384.onnx",
+      "dest": "dwpose/dw-ll_ucoco_384.onnx",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "BiSeNet face parsing",
+      "source": "huggingface",
+      "repo": "ManyOtherFunctions/face-parse-bisent",
+      "revision": "0073b233a5a3c4b1377d4dbf49245017938a72b5",
+      "path": "79999_iter.pth",
+      "dest": "face-parse-bisent/79999_iter.pth",
+      "license": "MIT (zllrunning/face-parsing.PyTorch); this mirror is the one MuseTalk's own Windows script uses"
+    },
+    {
+      "name": "ResNet-18 backbone for face parsing",
+      "source": "huggingface",
+      "repo": "ManyOtherFunctions/face-parse-bisent",
+      "revision": "0073b233a5a3c4b1377d4dbf49245017938a72b5",
+      "path": "resnet18-5c106cde.pth",
+      "dest": "face-parse-bisent/resnet18-5c106cde.pth",
+      "license": "BSD-3-Clause (torchvision)"
+    },
+    {
+      "name": "TAESD tiny autoencoder config",
+      "source": "huggingface",
+      "repo": "madebyollin/taesd",
+      "revision": "614f76814bbe30edbe2e627ace1c2234c81a2c0e",
+      "path": "config.json",
+      "dest": "taesd/config.json",
+      "license": "MIT"
+    },
+    {
+      "name": "TAESD tiny autoencoder weights (safetensors)",
+      "source": "huggingface",
+      "repo": "madebyollin/taesd",
+      "revision": "614f76814bbe30edbe2e627ace1c2234c81a2c0e",
+      "path": "diffusion_pytorch_model.safetensors",
+      "dest": "taesd/diffusion_pytorch_model.safetensors",
+      "license": "MIT"
+    }
+  ],
+  "extras_comment": "Face restoration for rendered videos (worker/musetalk_live/restore.py). These come from GitHub, which records no hash of its own, so each sha256 is pinned here. 'root' is the folder under worker/. If one cannot be fetched, setup still succeeds and videos are made without sharpening.",
+  "extras": [
+    {
+      "name": "GFPGAN v1.4 weights",
+      "url": "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth",
+      "sha256": "e2cd4703ab14f4d01fd1383a8a8b266f9a5833dacee8e6a79d3bf21a1b6be5ad",
+      "size": 348632874,
+      "root": "models",
+      "dest": "gfpgan/GFPGANv1.4.pth",
+      "license": "see NOTICE.md (commercial use not settled)"
+    },
+    {
+      "name": "GFPGAN model definition",
+      "url": "https://raw.githubusercontent.com/TencentARC/GFPGAN/v1.3.8/gfpgan/archs/gfpganv1_clean_arch.py",
+      "sha256": "576f44f3aae39e21a8138fe51f8ec96c0b94559e08fc10c78416e8658ac290a9",
+      "size": 13635,
+      "root": "vendor",
+      "dest": "gfpgan/gfpganv1_clean_arch.py",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "GFPGAN StyleGAN2 definition",
+      "url": "https://raw.githubusercontent.com/TencentARC/GFPGAN/v1.3.8/gfpgan/archs/stylegan2_clean_arch.py",
+      "sha256": "274f6a66c0c56ee565e0df9e77a90d2a475c766419e15026273ca10f0dfd0ba0",
+      "size": 14317,
+      "root": "vendor",
+      "dest": "gfpgan/stylegan2_clean_arch.py",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "GFPGAN licence text",
+      "url": "https://raw.githubusercontent.com/TencentARC/GFPGAN/v1.3.8/LICENSE",
+      "sha256": "b916d19bf894eb43409866adf17c9f71cbb17aefd9cd105117c4a32598ef6a46",
+      "size": 22990,
+      "root": "vendor",
+      "dest": "gfpgan/LICENSE",
+      "license": "Apache-2.0"
+    }
+  ]
+}
